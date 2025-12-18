@@ -1,0 +1,320 @@
+<div class="page-container fade-in-up">
+    <!-- Header -->
+    <div class="flex justify-content-between align-items-center mb-4">
+        <h1 class="text-3xl font-bold text-primary m-0">{{ pageTitle }}</h1>
+        <div class="flex gap-2">
+            <button pButton label="Cancel" class="p-button-outlined p-button-secondary"
+                routerLink="/employees"></button>
+            <button pButton label="Save Employee" icon="pi pi-check" (click)="onSubmit()"></button>
+        </div>
+    </div>
+
+    <form [formGroup]="employeeForm" class="card p-0 shadow-card surface-card border-round overflow-hidden">
+        <p-tabView styleClass="w-full">
+
+            <!-- TAB 1: BASIC INFO -->
+            <p-tabPanel header="Basic Info">
+                <div class="p-4 grid formgrid p-fluid">
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">First Name</label>
+                        <input pInputText formControlName="firstName" placeholder="First Name" name="fname"
+                            class="w-full" [ngClass]="{
+                                'error-border': firstNameControl?.invalid && (firstNameControl?.dirty || firstNameControl?.touched)
+                                }" />
+                        @if (firstNameControl?.dirty || firstNameControl?.touched) {
+                        <div class="error-text styless">
+                            @if (firstNameControl?.errors?.['required']) {
+                            <span>* required</span>
+                            }
+                            @else if (firstNameControl?.errors?.['onlyAlphabets']) {
+                            <span>Only alphabets are allowed</span>
+                            }
+                            @else if (firstNameControl?.errors?.['minlength']) {
+                            <span>Minimum 5 characters required</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">Middle Name</label>
+                        <input pInputText formControlName="middleName" placeholder="Middle Name" />
+                    </div>
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">Last Name</label>
+                        <input pInputText formControlName="lastName" placeholder="Last Name" name="fname" class="w-full"
+                            [ngClass]="{
+                                'error-border': lastNameControl?.invalid && (lastNameControl?.dirty || lastNameControl?.touched)
+                                }" />
+                                 @if (lastNameControl?.dirty || lastNameControl?.touched) {
+                        <div class="error-text styless">
+                            @if (lastNameControl?.errors?.['required']) {
+                            <span>* required</span>
+                            }
+                            @else if (lastNameControl?.errors?.['onlyAlphabets']) {
+                            <span>Only alphabets are allowed</span>
+                            }
+                            @else if (lastNameControl?.errors?.['minlength']) {
+                            <span>Minimum 5 characters required</span>
+                            }
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">Email</label>
+                        <input pInputText formControlName="email" placeholder="email@company.com" />
+                    </div>
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">Mobile Number</label>
+
+                        <!-- merged container -->
+                        <div class="mobile-merge flex">
+
+                            <!-- Country Code Dropdown -->
+                            <p-dropdown formControlName="countryCode" [options]="countryCodes" optionLabel="label"
+                                optionValue="value" class="country-dd" [ngClass]="{
+                            'error-border':
+                            mobileCodeControl?.invalid &&
+                            (mobileCodeControl?.dirty || mobileCodeControl?.touched)
+                        }">
+                            </p-dropdown>
+
+                            <!-- Mobile Number Input -->
+                            <input pInputText formControlName="number" placeholder="Enter mobile number" maxlength="10"
+                                (input)="limitToTenDigits($event)" class="mobile-input" [ngClass]="{
+                                'error-border':
+                                mobileNumberControl?.invalid &&
+                                (mobileNumberControl?.dirty || mobileNumberControl?.touched)
+                            }" />
+                        </div>
+
+                        <!-- Error Messages -->
+                        @if (mobileNumberControl?.touched || mobileNumberControl?.dirty) {
+                        <div class="error-number mt-1">
+                            @if (mobileNumberControl?.errors?.['required']) {
+                            <span>* required</span>
+                            }
+                            @else if (mobileNumberControl?.errors?.['pattern']) {
+                            <span>Only numbers are allowed</span>
+                            }
+                            @else if (
+                            mobileNumberControl?.errors?.['minlength'] ||
+                            mobileNumberControl?.errors?.['maxlength']
+                            ) {
+                            <span>Mobile number must be exactly 10 digits</span>
+                            }
+                        </div>
+                        }
+                    </div>
+
+
+
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">Employee Type</label>
+                        <p-dropdown [options]="employeeTypes" formControlName="employeeType" placeholder="Select Type"
+                            styleClass="employee-type-dropdown"></p-dropdown>
+                    </div>
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">Work Mode</label>
+                        <p-dropdown [options]="employeeModes" formControlName="employeeMode" placeholder="Select Mode"
+                            styleClass="employee-type-dropdown"></p-dropdown>
+                    </div>
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">Band</label>
+                        <p-dropdown [options]="bands" formControlName="band" placeholder="Select Band"></p-dropdown>
+                    </div>
+
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">Work Location</label>
+                        <input pInputText formControlName="workLocation" placeholder="City, Country" />
+                    </div>
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">Start Date</label>
+                        <p-calendar formControlName="startDate" [showIcon]="true"></p-calendar>
+                    </div>
+                </div>
+            </p-tabPanel>
+
+            <!-- TAB 2: PROJECT & SOW (Your 'Sow View') -->
+            <p-tabPanel header="Project & SOW" formGroupName="currentSow">
+                <div class="p-4 grid formgrid p-fluid">
+                    <div class="col-12 mb-3">
+                        <h3 class="text-lg font-semibold text-primary m-0">SOW Assignment</h3>
+                    </div>
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">Position Name</label>
+                        <input pInputText formControlName="positionName" placeholder="e.g. Senior Developer" />
+                    </div>
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">Department</label>
+                        <input pInputText formControlName="department" placeholder="e.g. Engineering" />
+                    </div>
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">SOW Year</label>
+                        <input pInputText formControlName="year" placeholder="2025" name="sowYear"
+                            (input)="limitToFourDigits($event)" class="w-full" [ngClass]="{
+                            'error-border': sowYearControl?.invalid && (sowYearControl?.dirty || sowYearControl?.touched)
+                        }"/>
+                         @if(sowYearControl?.touched || sowYearControl?.dirty) {
+                        <div class="error-number styless">
+                            @if (sowYearControl?.errors?.['required']) {
+                            <span>* required</span>
+                            }
+                            @else if (sowYearControl?.errors?.['Alphanumeric']) {
+                            <span>Special characters not allowed</span>
+                            }
+                            @else if (sowYearControl?.errors?.['minlength']) {
+                            <span>Minimum 4 characters required</span>
+                            }@else if(sowYearControl?.errors?.['maxLength']) {
+                            <span>Maximum 4 characters allowed</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                </div>
+            </p-tabPanel>
+
+            <!-- TAB 3: VENDOR INFO -->
+            <p-tabPanel header="Vendor Info" formGroupName="assignedVendor">
+                <div class="p-4 grid formgrid p-fluid">
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">Vendor Name</label>
+                        <input pInputText formControlName="name" placeholder="Vendor Company" name="vendorName"
+                            class="w-full" [ngClass]="{
+                                'error-border': vendorNameControl?.invalid && (vendorNameControl?.dirty || vendorNameControl?.touched)
+                                }" />
+                        @if (vendorNameControl?.dirty || vendorNameControl?.touched) {
+                        <div class="error-text styless">
+                            @if (vendorNameControl?.errors?.['required']) {
+                            <span>* required</span>
+                            }
+                            @else if (vendorNameControl?.errors?.['onlyAlphabets']) {
+                            <span>Only alphabets are allowed</span>
+                            }
+                            @else if (vendorNameControl?.errors?.['minlength']) {
+                            <span>Minimum 5 characters required</span>
+                            }
+                        </div>
+                        }
+                    </div>
+
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">Vendor Number</label>
+                        <input pInputText formControlName="number" placeholder="V-XXX-XXX" name="vendorNumber"
+                            (input)="limitToTenDigits($event)" class="w-full" [ngClass]="{
+                            'error-border': vendorNumberControl?.invalid && (vendorNumberControl?.dirty || vendorNumberControl?.touched)
+                        }" />
+                        @if(vendorNumberControl?.touched || vendorNumberControl?.dirty) {
+                        <div class="error-number styless">
+                            @if (vendorNumberControl?.errors?.['required']) {
+                            <span>* required</span>
+                            }
+                            @else if (vendorNumberControl?.errors?.['Alphanumeric']) {
+                            <span>Special </span>
+                            }
+                            @else if (vendorNumberControl?.errors?.['minlength']) {
+                            <span>Minimum 10 characters required</span>
+                            }@else if(vendorNumberControl?.errors?.['maxLength']) {
+                            <span>Maximum 10 characters allowed</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">City</label>
+                        <input pInputText formControlName="city" />
+                    </div>
+                    <div class="col-12 md:col-6 mb-3">
+                        <label class="font-medium text-secondary">State</label>
+                        <input pInputText formControlName="state" />
+                    </div>
+                </div>
+            </p-tabPanel>
+
+            <!-- TAB 4: EDUCATION -->
+            <p-tabPanel header="Education" formGroupName="education">
+                <div class="p-4 grid formgrid p-fluid">
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">Degree</label>
+                        <input pInputText formControlName="degree" placeholder="e.g. B.Tech" />
+                    </div>
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">Passout Year</label>
+                        <input pInputText formControlName="passoutYear" placeholder="YYYY"  name="passoutYear"
+                            (input)="limitToFourDigits($event)" class="w-full" [ngClass]="{
+                            'error-border': passoutYearControl?.invalid && (passoutYearControl?.dirty || passoutYearControl?.touched)
+                        }"  />
+                         @if(passoutYearControl?.touched || passoutYearControl?.dirty) {
+                        <div class="error-number styless">
+                            @if (passoutYearControl?.errors?.['required']) {
+                            <span>* required</span>
+                            }
+                            @else if (passoutYearControl?.errors?.['Alphanumeric']) {
+                            <span>Special characters not allowed</span>
+                            }
+                            @else if (passoutYearControl?.errors?.['minlength']) {
+                            <span>Minimum 4 characters required</span>
+                            }@else if(passoutYearControl?.errors?.['maxLength']) {
+                            <span>Maximum 4 characters allowed</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                    <div class="col-12 md:col-4 mb-3">
+                        <label class="font-medium text-secondary">Percentage/CGPA</label>
+                        <input pInputText formControlName="percentage" placeholder="%" />
+                    </div>
+                </div>
+            </p-tabPanel>
+
+            <!-- TAB 5: HIKE HISTORY (Dynamic Rows) -->
+            <p-tabPanel header="Hike History">
+                <div class="p-4">
+                    <p-table [value]="hikesArray.controls" styleClass="p-datatable-gridlines">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>Date</th>
+                                <th>New Salary</th>
+                                <th>Reason</th>
+                                <th style="width: 4rem"></th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-control let-i="rowIndex">
+                            <tr [formGroup]="control">
+                                <td><p-calendar formControlName="hikeDate" appendTo="body"></p-calendar></td>
+                                <td><p-inputNumber formControlName="newSalary" mode="currency" currency="USD"
+                                        locale="en-US"></p-inputNumber></td>
+                                <td><input pInputText formControlName="reason" /></td>
+                                <td>
+                                    <button pButton icon="pi pi-trash" class="p-button-text p-button-danger"
+                                        (click)="removeHike(i)"></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                    <div class="mt-3">
+                        <button pButton label="Add Hike Record" icon="pi pi-plus" class="p-button-outlined"
+                            (click)="addHike()"></button>
+                    </div>
+                </div>
+            </p-tabPanel>
+
+            <!-- TAB 6: SKILLS -->
+            <p-tabPanel header="Skills">
+                <div class="p-4">
+                    <div class="flex flex-wrap gap-2 mb-3" formArrayName="skills">
+                        <div *ngFor="let control of skillsArray.controls; let i=index" [formGroupName]="i"
+                            class="p-inputgroup w-15rem">
+                            <input type="text" pInputText formControlName="name" placeholder="Skill Name">
+                            <button pButton icon="pi pi-times" class="p-button-danger"
+                                (click)="removeSkill(i)"></button>
+                        </div>
+                    </div>
+                    <button pButton label="Add Skill" icon="pi pi-plus" class="p-button-outlined"
+                        (click)="addSkill()"></button>
+                </div>
+            </p-tabPanel>
+
+        </p-tabView>
+    </form>
+</div>

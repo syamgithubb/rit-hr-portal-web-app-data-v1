@@ -1,0 +1,75 @@
+:root {
+  /* 2025 Clean & Trendy - RIT Professional */
+  --primary-color: #F37021;
+  /* RIT Orange (Core) */
+  --primary-light: #FF8F50;
+  --primary-dark: #C44D00;
+
+  --secondary-color: #0054A6;
+  /* RIT Blue (Core) */
+  --secondary-light: #4D89D6;
+  --secondary-dark: #003060;
+
+  --accent-color: #64748B;
+  /* Slate for balance */
+  --success-color: #10B981;
+  /* Emerald */
+  --danger-color: #EF4444;
+  /* Red */
+
+  /* Backgrounds - Clean */
+  --bg-gradient: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+  /* Subtle Vertical Slate/Blue */
+  --sidebar-bg: #FFFFFF;
+  --header-bg: rgba(255, 255, 255, 0.9);
+
+  /* Text */
+  --text-main: #0F172A;
+  /* Slate 900 */
+  --text-light: #64748B;
+  /* Slate 500 */
+
+  /* Glassmorphism - Subtle */
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: 1px solid rgba(226, 232, 240, 0.8);
+  --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --backdrop-blur: blur(8px);
+
+  /* Gradients - Professional */
+  --gradient-primary: linear-gradient(135deg, #F37021 0%, #D85A0D 100%);
+  --gradient-secondary: linear-gradient(135deg, #0054A6 0%, #003D7A 100%);
+  --gradient-glow: linear-gradient(90deg, #F37021, #0054A6);
+
+  /* Spacing/Radius */
+  --radius-xl: 16px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+}
+
+/* Glassmorphism Utilities - Cleaner */
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+  border-radius: var(--radius-xl);
+}
+
+.text-gradient {
+  color: var(--secondary-color);
+  /* Fallback */
+  background: linear-gradient(to right, #0054A6, #F37021);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="dark"] {
+  --primary-color: #60a5fa;
+  --primary-color-text: #0f172a;
+  --surface-ground: #0f172a;
+  --surface-card: #1e293b;
+  --surface-border: #334155;
+  --text-color: #e2e8f0;
+  --text-color-secondary: #94a3b8;
+  --mask-bg: rgba(0, 0, 0, 0.6);
+}

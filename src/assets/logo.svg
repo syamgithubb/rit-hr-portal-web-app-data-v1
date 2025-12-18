@@ -1,0 +1,21 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background (Optional - remove for transparency) -->
+    <!-- <rect width="200" height="60" fill="none"/> -->
+    
+    <!-- RIT Text Group -->
+    <g font-family="Arial, sans-serif" font-weight="bold" font-size="40">
+        <!-- R -->
+        <text x="10" y="45" fill="#F37021">R</text>
+        <!-- I -->
+        <text x="45" y="45" fill="#F37021">I</text>
+        <!-- T -->
+        <text x="65" y="45" fill="#F37021">T</text>
+        
+        <!-- Separator -->
+        <line x1="100" y1="10" x2="100" y2="50" stroke="#0054A6" stroke-width="2"/>
+        
+        <!-- Subtext -->
+        <text x="110" y="28" font-size="14" fill="#0054A6">HR</text>
+        <text x="110" y="45" font-size="14" fill="#0054A6">PORTAL</text>
+    </g>
+</svg>

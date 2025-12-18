@@ -1,0 +1,77 @@
+/* Grid classes are global, specific overrides here */
+
+.styless {
+    color: red;
+}
+
+/* Strong bright red error border */
+.error-border {
+  border: 2px solid #dc3545 !important;   
+  box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.25);
+  outline: none;
+}
+
+:host ::ng-deep .p-inputtext.error-border {
+  border-color: #ff0000 !important;
+}
+
+.mobile-input {
+    width: 100%;
+}
+
+/* Wrapper remains same */
+.mobile-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 44px;
+}
+
+/* 🔥 MINIMIZED country dropdown */
+.country-code {
+  width: 80px;              /* 👈 reduced from 110px */
+  min-width: 80px;
+}
+
+.country-code .p-dropdown {
+  border: none;
+  border-right: 1px solid #ced4da;
+  border-radius: 0;
+  padding-left: 6px;
+  padding-right: 4px;
+}
+
+/* Hide country name, show only +91 */
+.country-code .p-dropdown-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+/* Mobile input */
+.mobile-wrapper input {
+  border: none;
+  flex: 1;
+  padding-left: 12px;
+}
+
+/* Focus effect */
+.mobile-wrapper:focus-within {
+  border-color: #3b82f6;
+}
+
+/* Selected value text */
+::ng-deep .employee-type-dropdown .p-dropdown-label {
+  font-size: 12px;     /* reduce text size */
+  font-weight: 500;
+}
+
+/* Dropdown panel items */
+// ::ng-deep .p-dropdown-panel .p-dropdown-item {
+//   font-size: 13px;
+//   padding: 0.5rem 0.75rem;
+// }
+
+

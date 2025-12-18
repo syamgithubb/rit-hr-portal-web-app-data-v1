@@ -1,0 +1,121 @@
+<div class="page-container p-4">
+    <!-- Hero Section -->
+    <div class="glass-card p-5 mb-5 flex flex-column md:flex-row justify-content-between align-items-center">
+        <div class="mb-3 md:mb-0">
+            <h1 class="text-4xl font-bold m-0 text-gradient">Welcome back, Krishna!</h1>
+            <p class="text-xl text-gray-600 mt-2 font-medium">Here's what's happening at RIT today.</p>
+        </div>
+        <div>
+            <button pButton label="View Reports" icon="pi pi-chart-line" routerLink="/reports"
+                class="p-button-rounded p-button-lg shadow-lg gradient-btn border-none"></button>
+        </div>
+    </div>
+
+    <!-- Quick Stats - Grid Layout (Fixed Icons) -->
+    <div class="grid mb-5">
+        <div class="col-12 md:col-3">
+            <div
+                class="glass-card p-4 flex align-items-center justify-content-between h-full hover:shadow-lg transition-all transition-duration-300">
+                <div>
+                    <span class="block text-gray-500 font-semibold mb-1">Total Employees</span>
+                    <div class="text-3xl font-bold text-gray-900">1,250</div>
+                    <div class="text-green-500 font-medium text-sm mt-1"><i class="pi pi-arrow-up"></i> 12% vs last
+                        month</div>
+                </div>
+                <div class="flex align-items-center justify-content-center bg-orange-100 border-round p-3">
+                    <i class="pi pi-users text-orange-500 text-3xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 md:col-3">
+            <div
+                class="glass-card p-4 flex align-items-center justify-content-between h-full hover:shadow-lg transition-all transition-duration-300">
+                <div>
+                    <span class="block text-gray-500 font-semibold mb-1">Active Projects</span>
+                    <div class="text-3xl font-bold text-gray-900">42</div>
+                    <div class="text-blue-500 font-medium text-sm mt-1">8 Pending Approval</div>
+                </div>
+                <div class="flex align-items-center justify-content-center bg-blue-100 border-round p-3">
+                    <i class="pi pi-briefcase text-blue-500 text-3xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 md:col-3">
+            <div
+                class="glass-card p-4 flex align-items-center justify-content-between h-full hover:shadow-lg transition-all transition-duration-300">
+                <div>
+                    <span class="block text-gray-500 font-semibold mb-1">New Hires</span>
+                    <div class="text-3xl font-bold text-gray-900">18</div>
+                    <div class="text-green-500 font-medium text-sm mt-1">Onboarding Now</div>
+                </div>
+                <div class="flex align-items-center justify-content-center bg-green-100 border-round p-3">
+                    <i class="pi pi-user-plus text-green-500 text-3xl"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 md:col-3">
+            <div
+                class="glass-card p-4 flex align-items-center justify-content-between h-full hover:shadow-lg transition-all transition-duration-300">
+                <div>
+                    <span class="block text-gray-500 font-semibold mb-1">Resource Util</span>
+                    <div class="text-3xl font-bold text-gray-900">88%</div>
+                    <div class="text-blue-500 font-medium text-sm mt-1">Optimal Level</div>
+                </div>
+                <div class="flex align-items-center justify-content-center bg-gray-100 border-round p-3">
+                    <i class="pi pi-bolt text-gray-500 text-3xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts & Activity -->
+    <div class="grid">
+        <div class="col-12 lg:col-8">
+            <div class="glass-card p-4 h-full">
+                <div class="flex justify-content-between align-items-center mb-4">
+                    <h3 class="text-xl font-bold m-0 text-gray-800">Growth Analytics</h3>
+                    <p-dropdown [options]="['Weekly', 'Monthly']" placeholder="Monthly"
+                        styleClass="p-inputtext-sm border-round-xl"></p-dropdown>
+                </div>
+                <!-- Chart -->
+                <p-chart type="bar" [data]="barData" [options]="barOptions" height="350px"></p-chart>
+            </div>
+        </div>
+        <div class="col-12 lg:col-4">
+            <div class="glass-card p-4 h-full">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Team Distribution</h3>
+                <div class="flex justify-content-center relative">
+                    <p-chart type="doughnut" [data]="doughnutData" [options]="doughnutOptions" height="250px"></p-chart>
+                    <!-- Center Text for Doughnut -->
+                    <div class="absolute top-50 left-50" style="transform: translate(-50%, -50%);">
+                        <!-- <div class="text-center font-bold text-3xl text-gray-700">100%</div> -->
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h4 class="text-lg font-semibold mb-3">Recent Activities</h4>
+                    <ul class="list-none p-0 m-0">
+                        <li class="flex align-items-center py-3 border-bottom-1 surface-border">
+                            <div
+                                class="w-2rem h-2rem flex align-items-center justify-content-center bg-orange-100 border-circle mr-3">
+                                <i class="pi pi-user text-orange-500"></i>
+                            </div>
+                            <span class="text-900 font-medium mr-2">New Hire</span>
+                            <span class="text-600">Sarah joined Eng.</span>
+                            <div class="ml-auto text-500 text-sm">2h</div>
+                        </li>
+                        <li class="flex align-items-center py-3">
+                            <div
+                                class="w-2rem h-2rem flex align-items-center justify-content-center bg-blue-100 border-circle mr-3">
+                                <i class="pi pi-dollar text-blue-500"></i>
+                            </div>
+                            <span class="text-900 font-medium mr-2">SOW Signed</span>
+                            <span class="text-600">Project Alpha</span>
+                            <div class="ml-auto text-500 text-sm">5h</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

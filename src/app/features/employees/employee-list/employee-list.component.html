@@ -1,0 +1,91 @@
+<div class="page-container fade-in-up">
+    <!-- Header Section -->
+    <div class="flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="text-3xl font-bold text-slate-800 m-0 text-primary">Employees List</h1>
+            <!-- <p class="text-secondary mt-2">Manage your workforce effectively</p> -->
+        </div>
+        <button mat-flat-button color="primary" routerLink="create" class="create-btn">
+            <mat-icon>add</mat-icon> Create Employee
+        </button>
+    </div>
+
+    <!-- Filter Card (Sketch Implementation) -->
+    <div class="card p-4 mb-4 border-round-xl shadow-card surface-card">
+        <div class="grid p-fluid formgrid grid-nogutter gap-4">
+
+            <!-- Search Bar (Top Left in sketch usually, but making it prominent) -->
+            <div class="col-12 mb-3">
+                <span class="p-input-icon-left w-full">
+                    <i class="pi pi-search"></i>
+                    <input type="text" pInputText placeholder="Search Employees" [(ngModel)]="filters.global"
+                        class="search-input" />
+                </span>
+            </div>
+
+            <!-- Detailed Filters (Sketch: ID, LN, FN, Project) -->
+            <!-- Note: Sketch showed these as possibly separate or inline. Layout here is responsive grid. -->
+            <!-- <div class="col-12 md:col-6 lg:col-2">
+                <label class="block font-medium mb-2 text-sm text-secondary">Emp ID</label>
+                <input pInputText type="text" placeholder="123" [(ngModel)]="filters.id" class="modern-input" />
+            </div>
+             <div class="col-12 md:col-6 lg:col-3">
+                <label class="block font-medium mb-2 text-sm text-secondary">Last Name</label>
+                <input pInputText type="text" placeholder="Doe" [(ngModel)]="filters.lastName" class="modern-input" />
+            </div>
+             <div class="col-12 md:col-6 lg:col-3">
+                <label class="block font-medium mb-2 text-sm text-secondary">First Name</label>
+                <input pInputText type="text" placeholder="John" [(ngModel)]="filters.firstName" class="modern-input" />
+            </div>
+             <div class="col-12 md:col-6 lg:col-3">
+                <label class="block font-medium mb-2 text-sm text-secondary">Project / SOW</label>
+                <p-dropdown [options]="projects" [(ngModel)]="filters.project" placeholder="Select Project" styleClass="modern-input w-full"></p-dropdown>
+            </div> -->
+        </div>
+    </div>
+
+    <!-- Data Table (Sketch Columns) -->
+    <div class="card p-0 border-round-xl shadow-card overflow-hidden surface-card">
+        <p-table [value]="employees" [paginator]="true" [rows]="5" styleClass="p-datatable-lg modern-table"
+            [rowHover]="true">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th class="pl-4">ID</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Work Location</th>
+                    <th>Mobile Number</th>
+                    <th>Start Date</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-employee>
+                <tr class="fade-in-row">
+                    <td class="pl-4 font-medium text-secondary">{{ employee.id }}</td>
+                    <td>
+                        <div class="flex flex-column">
+                            <span class="font-bold text-gray-800">{{ employee.firstName }} {{ employee.lastName
+                                }}</span>
+                            <!-- <span class="text-xs text-gray-500">{{ employee.title || 'No Title' }}</span> -->
+                        </div>
+                    </td>
+                    <td>
+                        <span class="status-badge"
+                            [ngClass]="{'full-time': employee.type === 'Full Time', 'part-time': employee.type === 'Part Time'}">
+                            {{ employee.type }}
+                        </span>
+                    </td>
+                    <td class="text-gray-700">{{ employee.workLocation }}</td>
+                    <td class="text-gray-600">{{ employee.mobileNumber }}</td>
+                    <td class="text-gray-700 font-medium">{{ employee.startDate }}</td>
+                    <td class="text-center">
+                        <button mat-icon-button color="primary" class="action-btn"
+                            [routerLink]="['/employees', employee.id]">
+                            <mat-icon class="material-icons-outlined text-sm">visibility</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>

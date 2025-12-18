@@ -1,0 +1,59 @@
+<div class="layout-wrapper" [class.layout-static-inactive]="sidebarCollapsed">
+  <!-- Header with Brand Gradient -->
+  <mat-toolbar class="app-header shadow-flashy" style="background: var(--surface-card);">
+    <div class="flex align-items-center">
+      <button mat-icon-button (click)="toggleSidebar()" class="mr-2 text-primary">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <!-- Logo Section -->
+      <div class="flex align-items-center gap-2 cursor-pointer" routerLink="/dashboard">
+        <!-- SVG Logo now contains text -->
+        <img src="assets/logo.svg" alt="RIT Logo" height="50" class="mr-2"> 
+      </div>
+    </div>
+
+    <span class="spacer"></span>
+
+    <!-- Right Side Icons -->
+    <div class="flex align-items-center gap-3">
+      <button mat-icon-button><mat-icon>notifications</mat-icon></button>
+      <p-avatar label="KV" shape="circle" size="normal"
+        [style]="{'background-color': 'var(--primary-color)', 'color': '#ffffff'}"></p-avatar>
+    </div>
+  </mat-toolbar>
+
+  <!-- Main Container -->
+  <div class="layout-main-container">
+    <aside class="app-sidebar" [class.collapsed]="sidebarCollapsed">
+      <nav class="p-3">
+        <a routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}"
+          class="nav-link p-ripple" [class.justify-content-center]="sidebarCollapsed">
+          <i class="pi pi-home"></i>
+          <span class="nav-label ml-2" *ngIf="!sidebarCollapsed">Dashboard</span>
+        </a>
+
+        <a routerLink="/employees" routerLinkActive="active-link" class="nav-link p-ripple"
+          [class.justify-content-center]="sidebarCollapsed">
+          <i class="pi pi-users"></i>
+          <span class="nav-label ml-2" *ngIf="!sidebarCollapsed">Employees</span>
+        </a>
+
+        <a routerLink="/projects" routerLinkActive="active-link" class="nav-link p-ripple"
+          [class.justify-content-center]="sidebarCollapsed">
+          <i class="pi pi-briefcase"></i>
+          <span class="nav-label ml-2" *ngIf="!sidebarCollapsed">Projects</span>
+        </a>
+
+        <a routerLink="/reports" routerLinkActive="active-link" class="nav-link p-ripple"
+          [class.justify-content-center]="sidebarCollapsed">
+          <i class="pi pi-chart-bar"></i>
+          <span class="nav-label ml-2" *ngIf="!sidebarCollapsed">Reports</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="app-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
